@@ -152,7 +152,7 @@
       "what": "Flutter app to start from: sign-in, profile, BLoC, and tests that forbid imports across the layers.",
       "state": "works",
       "checked": "Flutter tests with the mock API that is included, and a sign-in on an iOS simulator.",
-      "limits": "The Android project was never built; not run on a phone."
+      "limits": "The Android project was never built; not run on a phone; it has no licence file yet."
     },
     {
       "name": "flutter-firebase-kit",
@@ -188,7 +188,7 @@
       "what": "The same counter and todo list built with BLoC, Riverpod, Provider and GetX, to compare the four.",
       "state": "works",
       "checked": "One shared set of Flutter tests runs against all four versions.",
-      "limits": "Never run on a phone; it compares code, not speed."
+      "limits": "Never run on a phone; it compares code, not speed; it has no licence file yet."
     },
     {
       "name": "go-cache-layer",
