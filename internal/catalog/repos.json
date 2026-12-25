@@ -1,0 +1,626 @@
+{
+  "updated": "2026-12-25",
+  "repositories": [
+    {
+      "name": "ai-code-reviewer",
+      "area": "AI",
+      "kind": "command",
+      "what": "GitHub Action that lets a language model comment on a pull request, only on lines that it adds.",
+      "state": "works",
+      "checked": "Go tests with a fake model and a fake GitHub.",
+      "limits": "Never posted to a real pull request and never used with a paid model."
+    },
+    {
+      "name": "ai-report-gen",
+      "area": "AI",
+      "kind": "app",
+      "what": "Ask a MySQL database in plain language: the SQL is checked, run read-only and shown as a chart.",
+      "state": "works",
+      "checked": "Go tests with a fake model, also against MySQL 8.4, and tests of the web page.",
+      "limits": "Never used with a real model; MySQL 8 only."
+    },
+    {
+      "name": "amazon-spapi-sdk-go",
+      "area": "Go",
+      "kind": "library",
+      "what": "Go client for Amazon's Selling Partner API: orders, FBA inventory and notifications.",
+      "state": "works",
+      "checked": "Go tests against a fake server built from Amazon's published API models.",
+      "limits": "Never used with a seller account; feeds, reports and listings are not included."
+    },
+    {
+      "name": "android-ble-manager",
+      "area": "Android",
+      "kind": "library",
+      "what": "Bluetooth Low Energy for Android in Kotlin: ordered requests, reconnects and notifications as Flow.",
+      "state": "works",
+      "checked": "Gradle tests with a simulated device, and a scan on an Android emulator.",
+      "limits": "Never used with a real Bluetooth device or phone."
+    },
+    {
+      "name": "android-jetpack-compose-kit",
+      "area": "Android",
+      "kind": "library",
+      "what": "What Material 3 leaves out of Compose: colours from one seed, forms, swipe rows, skeletons, charts.",
+      "state": "works",
+      "checked": "Gradle tests with Robolectric, and the catalogue app on an Android emulator.",
+      "limits": "Never run on a real phone; TalkBack itself was not tried."
+    },
+    {
+      "name": "android-mvvm-kit",
+      "area": "Android",
+      "kind": "templates",
+      "what": "Planned: an Android app to start from with sign-in and an offline profile.",
+      "state": "in work",
+      "checked": "Nothing yet: the repository holds only the plan from April.",
+      "limits": "The code is not on GitHub yet."
+    },
+    {
+      "name": "android-payment-sdk",
+      "area": "Android",
+      "kind": "library",
+      "what": "Demonstration of PromptPay QR codes and payments through Omise for Android, with a sandbox.",
+      "state": "works",
+      "checked": "Gradle tests against a local server that plays Omise, and the sample on an Android emulator.",
+      "limits": "Never sent to the real Omise, never scanned with a bank app, no security audit."
+    },
+    {
+      "name": "android-room-db",
+      "area": "Android",
+      "kind": "templates",
+      "what": "Planned: a product catalogue on Room with search, migrations and backups.",
+      "state": "in work",
+      "checked": "Nothing yet: the repository holds only the plan from April.",
+      "limits": "The code is not on GitHub yet."
+    },
+    {
+      "name": "anomaly-detector",
+      "area": "Operations",
+      "kind": "service",
+      "what": "Reads numbers from MySQL and Prometheus and reports unusual ones to Slack or DingTalk.",
+      "state": "works",
+      "checked": "Go tests with the race detector, also against MySQL 9.6.",
+      "limits": "Slack and DingTalk were only tried as fakes; run one copy, two would send every alert twice."
+    },
+    {
+      "name": "aws-infra-terraform",
+      "area": "Operations",
+      "kind": "templates",
+      "what": "Terraform modules for a web server, a MySQL database and a static site on AWS.",
+      "state": "works",
+      "checked": "Terraform tests with a mock provider and plans with made-up credentials.",
+      "limits": "Never applied to a real AWS account."
+    },
+    {
+      "name": "backup-scheduler",
+      "area": "Operations",
+      "kind": "command",
+      "what": "Backs up MySQL databases and folders to S3 on a schedule and proves that a backup can be restored.",
+      "state": "works",
+      "checked": "Go tests with the race detector against MySQL 8.4 and an imitation of S3.",
+      "limits": "Never run against AWS itself; for Linux it was only compiled."
+    },
+    {
+      "name": "chatbot-engine",
+      "area": "AI",
+      "kind": "library",
+      "what": "Write a chatbot once in Go and run it on LINE, Telegram and DingTalk, with a language model if you like.",
+      "state": "works",
+      "checked": "Go tests with the race detector against local servers that play the three messengers.",
+      "limits": "Never connected to a real LINE, Telegram or DingTalk account."
+    },
+    {
+      "name": "ci-pipeline-templates",
+      "area": "Operations",
+      "kind": "templates",
+      "what": "GitHub Actions workflows to copy: tests and Docker images for Laravel, Go and Node.js.",
+      "state": "works",
+      "checked": "The shell steps run in Python tests, and the files are linted.",
+      "limits": "Never run as whole workflows on GitHub."
+    },
+    {
+      "name": "deploy-kit",
+      "area": "Operations",
+      "kind": "command",
+      "what": "Deploys a git branch to your servers over ssh and takes it back when a health check fails.",
+      "state": "works",
+      "checked": "Go tests that run the real scripts with git and a local ssh server.",
+      "limits": "Not yet run on a Linux server; no containers and no Windows."
+    },
+    {
+      "name": "dingtalk-sdk-go",
+      "area": "Go",
+      "kind": "library",
+      "what": "Go client for DingTalk: group robots, approvals, attendance, company directory and callbacks.",
+      "state": "works",
+      "checked": "Go tests against a fake server that follows the public documentation.",
+      "limits": "Never used with a real DingTalk organisation; calendar and documents are not included."
+    },
+    {
+      "name": "docker-compose-lib",
+      "area": "Operations",
+      "kind": "templates",
+      "what": "Docker Compose files for one server: Laravel, Go, Node.js, monitoring, MySQL and Redis.",
+      "state": "works",
+      "checked": "Rules for all files, and the parts that run without Docker against real servers.",
+      "limits": "The stacks were never started with Docker; there is no TLS and no backup."
+    },
+    {
+      "name": "flutter-clean-arch",
+      "area": "Flutter",
+      "kind": "templates",
+      "what": "Flutter app to start from: sign-in, profile, BLoC, and tests that forbid imports across the layers.",
+      "state": "works",
+      "checked": "Flutter tests with the mock API that is included, and a sign-in on an iOS simulator.",
+      "limits": "The Android project was never built; not run on a phone."
+    },
+    {
+      "name": "flutter-firebase-kit",
+      "area": "Flutter",
+      "kind": "templates",
+      "what": "Planned: a Flutter starter with Firebase sign-in, database, storage and push messages.",
+      "state": "in work",
+      "checked": "Nothing yet: the repository holds only the plan from April.",
+      "limits": "There is no app code yet."
+    },
+    {
+      "name": "flutter-map-tracker",
+      "area": "Flutter",
+      "kind": "app",
+      "what": "Planned: a Flutter app that shows a position on a map and records routes.",
+      "state": "in work",
+      "checked": "Nothing yet: the repository holds only the plan from April.",
+      "limits": "There is no app code yet."
+    },
+    {
+      "name": "flutter-pos-app",
+      "area": "Flutter",
+      "kind": "app",
+      "what": "Planned: a point of sale app in Flutter with stock and receipts.",
+      "state": "in work",
+      "checked": "Nothing yet: the repository holds only the plan from April.",
+      "limits": "There is no app code yet."
+    },
+    {
+      "name": "flutter-state-kit",
+      "area": "Flutter",
+      "kind": "app",
+      "what": "The same counter and todo list built with BLoC, Riverpod, Provider and GetX, to compare the four.",
+      "state": "works",
+      "checked": "One shared set of Flutter tests runs against all four versions.",
+      "limits": "Never run on a phone; it compares code, not speed."
+    },
+    {
+      "name": "go-cache-layer",
+      "area": "Go",
+      "kind": "library",
+      "what": "Read-through cache in two tiers, memory and Redis, that does not serve invalidated values.",
+      "state": "works",
+      "checked": "Go tests with the race detector, also against a real Redis 8.2.",
+      "limits": "No Redis Cluster; a failover to a replica was never tried."
+    },
+    {
+      "name": "go-config-vault",
+      "area": "Go",
+      "kind": "service",
+      "what": "Small configuration server: YAML, MySQL or environment values, change notices and masked secrets.",
+      "state": "works",
+      "checked": "Go tests with the race detector, also against MySQL 9.6.",
+      "limits": "No history, audit trail or key rotation; other MySQL versions were not tried."
+    },
+    {
+      "name": "go-db-migrator",
+      "area": "Go",
+      "kind": "command",
+      "what": "Database migrations from numbered SQL files for MySQL, PostgreSQL and SQLite, with locks and checksums.",
+      "state": "works",
+      "checked": "Go tests on SQLite and on real MySQL 9.6 and PostgreSQL 14 servers.",
+      "limits": "Does not work through PgBouncer in transaction mode; MariaDB was not tried."
+    },
+    {
+      "name": "go-event-bus",
+      "area": "Go",
+      "kind": "library",
+      "what": "Typed event bus inside one process, with an adapter that carries chosen events over Redis pub/sub.",
+      "state": "works",
+      "checked": "Go tests with the race detector, the Redis adapter also against Redis 8.2.",
+      "limits": "Queues live in memory, and Redis pub/sub can lose events while a connection is down."
+    },
+    {
+      "name": "go-health-checker",
+      "area": "Go",
+      "kind": "service",
+      "what": "Probes HTTP, TCP, MySQL, PostgreSQL and Redis and reports outages to Slack or DingTalk.",
+      "state": "works",
+      "checked": "Go tests with the race detector, also against real MySQL, PostgreSQL and Redis servers.",
+      "limits": "Slack and DingTalk were only tried as local fakes; there is no history after a restart."
+    },
+    {
+      "name": "go-http-client",
+      "area": "Go",
+      "kind": "library",
+      "what": "HTTP client with safe retries, and a circuit breaker and rate limit for each host.",
+      "state": "works",
+      "checked": "Go tests with the race detector and a simulated clock.",
+      "limits": "Responses are read into memory, so it is not for downloads or streams."
+    },
+    {
+      "name": "go-job-queue",
+      "area": "Go",
+      "kind": "library",
+      "what": "Background job queue on MySQL or Redis with retries, delays, priorities and dead letters.",
+      "state": "works",
+      "checked": "Go tests with the race detector against MySQL 9.6 and Redis 8.2, including killed workers.",
+      "limits": "Redis Cluster and MySQL 8.0 were not tried."
+    },
+    {
+      "name": "go-jwt-service",
+      "area": "Go",
+      "kind": "service",
+      "what": "Issues, checks, renews and revokes JSON Web Tokens over HTTP and changes its signing keys on a schedule.",
+      "state": "works",
+      "checked": "Go tests with the race detector, also against MySQL 9.6 with two copies running.",
+      "limits": "Not OAuth or OpenID Connect; other MySQL versions were not tried."
+    },
+    {
+      "name": "go-webhook-relay",
+      "area": "Go",
+      "kind": "service",
+      "what": "Receives webhooks, checks their signatures, reshapes them with jq and delivers them until they arrive.",
+      "state": "works",
+      "checked": "Go tests with the race detector over local HTTP, including a kill and restart.",
+      "limits": "Never used with a real TikTok Shop or DingTalk account; one process per data file."
+    },
+    {
+      "name": "go-worker-pool",
+      "area": "Go",
+      "kind": "library",
+      "what": "Worker pool with a bounded queue, a rate limit and a shutdown that accounts for every task.",
+      "state": "works",
+      "checked": "Go tests with the race detector and simulated time.",
+      "limits": "Tasks live in memory only; there are no retries or priorities."
+    },
+    {
+      "name": "ios-camera-scanner",
+      "area": "iOS",
+      "kind": "library",
+      "what": "Planned: a document and code scanner with text recognition on Apple's Vision.",
+      "state": "in work",
+      "checked": "Nothing yet: the repository holds only the plan from April.",
+      "limits": "The code is not on GitHub yet."
+    },
+    {
+      "name": "ios-core-data-kit",
+      "area": "iOS",
+      "kind": "library",
+      "what": "Core Data with plain structs: async repositories, live results, and migrations that run on a copy.",
+      "state": "works",
+      "checked": "Swift tests on macOS with real SQLite stores.",
+      "limits": "Never connected to iCloud; the tests have not run on iOS."
+    },
+    {
+      "name": "ios-keychain-vault",
+      "area": "iOS",
+      "kind": "library",
+      "what": "Typed keys for the iOS keychain with Face ID, automatic locking and Secure Enclave signing keys.",
+      "state": "works",
+      "checked": "Swift tests on macOS with fakes, and a demo on an iOS simulator.",
+      "limits": "Never run on a real iPhone; sharing between apps and iCloud sync were not tried."
+    },
+    {
+      "name": "ios-network-layer",
+      "area": "iOS",
+      "kind": "library",
+      "what": "API client around URLSession: one token renewal for all, safe retries, a cache and certificate pinning.",
+      "state": "works",
+      "checked": "Swift tests on macOS, partly over a real TLS connection to a local server.",
+      "limits": "Built for iOS, but the tests have not run there; no background downloads."
+    },
+    {
+      "name": "ios-swiftui-components",
+      "area": "iOS",
+      "kind": "library",
+      "what": "Planned: SwiftUI components with design tokens, forms and toasts.",
+      "state": "in work",
+      "checked": "Nothing yet: the repository holds only the plan from April.",
+      "limits": "The code is not on GitHub yet."
+    },
+    {
+      "name": "k8s-helm-charts",
+      "area": "Operations",
+      "kind": "templates",
+      "what": "Helm charts for PHP-FPM with nginx, Go services and Laravel queue workers.",
+      "state": "works",
+      "checked": "Chart tests with Helm 3 and 4, and a dry run against a real Kubernetes API server.",
+      "limits": "No pod was ever started from these charts."
+    },
+    {
+      "name": "laravel-api-scaffold",
+      "area": "Laravel",
+      "kind": "templates",
+      "what": "Starting point for a REST API in Laravel 13: tokens that rotate, two versions, English and Thai.",
+      "state": "works",
+      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14 with PHP 8.4 and 8.5.",
+      "limits": "No registration or two-factor login; a real mail server and MariaDB were not tried."
+    },
+    {
+      "name": "laravel-approval-engine",
+      "area": "Laravel",
+      "kind": "library",
+      "what": "Approval workflows in several steps for Eloquent models, with deadlines, escalation and a JSON API.",
+      "state": "works",
+      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14 with Laravel 11, 12 and 13.",
+      "limits": "DingTalk was only tried as a fake; PHP 8.2 and 8.3 were not tried."
+    },
+    {
+      "name": "laravel-audit-trail",
+      "area": "Laravel",
+      "kind": "library",
+      "what": "Audit log for Eloquent models: who changed what, the difference, and a way back to an earlier state.",
+      "state": "works",
+      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14 with Laravel 11, 12 and 13.",
+      "limits": "Sees only changes made through a model; PHP 8.2 and 8.3 were not tried."
+    },
+    {
+      "name": "laravel-ecom-api",
+      "area": "Laravel",
+      "kind": "service",
+      "what": "Backend of a small shop: variants, carts, coupons, orders that cannot oversell, Stripe and Omise.",
+      "state": "works",
+      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14, with processes that compete for the same stock.",
+      "limits": "Stripe and Omise were only tried as fakes; one currency and one stock per variant."
+    },
+    {
+      "name": "laravel-hr-module",
+      "area": "Laravel",
+      "kind": "library",
+      "what": "Time clock, leave requests and a monthly payroll for Laravel, with PDF payslips.",
+      "state": "works",
+      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14 with Laravel 11, 12 and 13.",
+      "limits": "Follows the payroll law of no country; PHP 8.2 and 8.3 were not tried."
+    },
+    {
+      "name": "laravel-multi-tenant",
+      "area": "Laravel",
+      "kind": "library",
+      "what": "A separate database for each customer of a Laravel application, with cache and queued jobs kept apart.",
+      "state": "works",
+      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14, also with Redis as the cache.",
+      "limits": "Files, logs and broadcasting are not separated; Octane was not tried."
+    },
+    {
+      "name": "laravel-notification-hub",
+      "area": "Laravel",
+      "kind": "library",
+      "what": "DingTalk, LINE, Telegram, signed webhooks and an inbox as channels for Laravel notifications.",
+      "state": "works",
+      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14 with Laravel 12 and 13.",
+      "limits": "Never sent anything to the real DingTalk, LINE or Telegram."
+    },
+    {
+      "name": "laravel-permission-rbac",
+      "area": "Laravel",
+      "kind": "library",
+      "what": "Roles and permissions for Laravel that answer through the Gate and work together with policies.",
+      "state": "works",
+      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14, also with Redis as the cache.",
+      "limits": "No teams, wildcards or inherited roles; Octane was not tried."
+    },
+    {
+      "name": "laravel-report-builder",
+      "area": "Laravel",
+      "kind": "library",
+      "what": "Reports over Eloquent models with filters, groups and subtotals, exported as CSV, Excel or PDF.",
+      "state": "works",
+      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14 with Laravel 11, 12 and 13.",
+      "limits": "PDF files in Thai need a font of your own; MariaDB was not tried."
+    },
+    {
+      "name": "laravel-wms-core",
+      "area": "Laravel",
+      "kind": "library",
+      "what": "Warehouse stock for Laravel: a ledger, reservations, purchase orders and sales orders.",
+      "state": "works",
+      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14, with processes that sell the same stock at once.",
+      "limits": "No lots, serial numbers or bins; PHP 8.2 and 8.3 were not tried."
+    },
+    {
+      "name": "llm-gateway",
+      "area": "AI",
+      "kind": "service",
+      "what": "One OpenAI-compatible address for several model providers, with keys, rate limits and budgets.",
+      "state": "works",
+      "checked": "Go tests with the race detector against fake providers.",
+      "limits": "Never sent a request to a paid provider."
+    },
+    {
+      "name": "log-aggregator",
+      "area": "Operations",
+      "kind": "service",
+      "what": "Collects logs of a few servers in one MySQL table without losing or repeating lines, with a search page.",
+      "state": "works",
+      "checked": "Go tests with the race detector against MySQL 8.4, including killed processes.",
+      "limits": "No alerts and no full-text index; for Linux it was only compiled."
+    },
+    {
+      "name": "mysql-schema-diff",
+      "area": "Operations",
+      "kind": "command",
+      "what": "Compares the structure of two MySQL databases and writes the SQL that makes the second like the first.",
+      "state": "works",
+      "checked": "Go tests that migrate between chosen and random schemas on MySQL 9.6.",
+      "limits": "No views, triggers or procedures; MySQL 5.7 and 8 were not run."
+    },
+    {
+      "name": "nginx-config-gen",
+      "area": "Operations",
+      "kind": "command",
+      "what": "Writes nginx server blocks from a few lines of YAML and tests them with nginx before they go live.",
+      "state": "works",
+      "checked": "Go tests that send requests to a real nginx 1.27.",
+      "limits": "Not run on Linux, as root or with a real certificate; no load balancing."
+    },
+    {
+      "name": "openapi-mock-server",
+      "area": "Web",
+      "kind": "command",
+      "what": "Turns an OpenAPI file into a running mock API, or checks a real API against the file.",
+      "state": "works",
+      "checked": "Go tests with the race detector and an independent JSON Schema validator.",
+      "limits": "Tokens are not checked, and references to other files are refused."
+    },
+    {
+      "name": "rag-pipeline",
+      "area": "AI",
+      "kind": "command",
+      "what": "Answers questions about your own documents with sources, on PostgreSQL with pgvector.",
+      "state": "works",
+      "checked": "Go tests with the race detector, also against PostgreSQL 14 with pgvector.",
+      "limits": "Never run against OpenAI or Ollama; no text recognition for scanned PDF files."
+    },
+    {
+      "name": "react-dashboard-kit",
+      "area": "React",
+      "kind": "templates",
+      "what": "Admin site to start from in React 19: a session that survives several tabs, a users table and a chart.",
+      "state": "works",
+      "checked": "Unit tests and checks of the built site in Chrome, with the demo API that is included.",
+      "limits": "Never connected to a real backend; Safari and Firefox were not tried."
+    },
+    {
+      "name": "react-kanban-board",
+      "area": "React",
+      "kind": "library",
+      "what": "Kanban board for React 18 and 19: mouse, touch and keyboard, WIP limits, saving in the background.",
+      "state": "works",
+      "checked": "Unit tests on React 18 and 19, and checks with mouse, touch and keys in Chrome.",
+      "limits": "Not on npm; Safari, Firefox and a real screen reader were not tried."
+    },
+    {
+      "name": "rn-auth-kit",
+      "area": "React Native",
+      "kind": "library",
+      "what": "Session of a React Native app: rotating refresh tokens, biometric lock and OAuth login.",
+      "state": "works",
+      "checked": "Jest tests with fakes for the keychain, the fingerprint and the login page.",
+      "limits": "Never run on a phone or simulator."
+    },
+    {
+      "name": "rn-ecom-app",
+      "area": "React Native",
+      "kind": "app",
+      "what": "Shop app with its own small API: catalogue, a cart that works offline, checkout and orders.",
+      "state": "works",
+      "checked": "Tests of the app against the real server code, and a purchase in Chrome.",
+      "limits": "Never run on a phone or simulator, and never used with a real Stripe account."
+    },
+    {
+      "name": "rn-offline-sync",
+      "area": "React Native",
+      "kind": "library",
+      "what": "Sync between WatermelonDB on the phone and a server, with conflict rules and a reference server.",
+      "state": "works",
+      "checked": "Jest tests in Node, with three simulated devices that lose requests and answers at random.",
+      "limits": "Never run on a phone with the SQLite storage; no sync while the app is closed."
+    },
+    {
+      "name": "rn-push-notifications",
+      "area": "React Native",
+      "kind": "library",
+      "what": "Push notifications for React Native: a library for the app and a small server that sends through Firebase.",
+      "state": "works",
+      "checked": "Tests of the client against the real server code, with a fake Firebase.",
+      "limits": "Never run on a phone or with a real Firebase project."
+    },
+    {
+      "name": "rn-ui-components",
+      "area": "React Native",
+      "kind": "library",
+      "what": "Button, input, table and toasts for React Native, styled with NativeWind.",
+      "state": "works",
+      "checked": "Jest tests, and a look at three sizes in Chrome through React Native Web.",
+      "limits": "Never run on a phone or simulator."
+    },
+    {
+      "name": "secret-rotator",
+      "area": "Operations",
+      "kind": "command",
+      "what": "Replaces MySQL passwords and internal API keys while they are in use, stored in AWS SSM.",
+      "state": "works",
+      "checked": "Go tests that stop a rotation at every step, with MySQL 8.4 and an imitation of SSM.",
+      "limits": "Never run against AWS itself; for Linux it was only compiled."
+    },
+    {
+      "name": "tiktok-shop-sdk-go",
+      "area": "Go",
+      "kind": "library",
+      "what": "Go client for the TikTok Shop API: orders, products, webhooks, and a pretend shop for your own tests.",
+      "state": "works",
+      "checked": "Go tests against the pretend shop, written from the public documentation.",
+      "limits": "Never used with a real shop."
+    },
+    {
+      "name": "ui-component-lab",
+      "area": "Web",
+      "kind": "library",
+      "what": "Seven components, such as dialog, menu and tabs, that behave the same in React and in Vue 3.",
+      "state": "works",
+      "checked": "One set of tests runs in Chrome against both versions; Firefox was tried by hand.",
+      "limits": "Not on npm; Safari itself and phones were not tried."
+    },
+    {
+      "name": "uptime-sentinel",
+      "area": "Operations",
+      "kind": "service",
+      "what": "Checks websites and ports, keeps the history and shows on one time axis what broke when.",
+      "state": "works",
+      "checked": "Go tests with the race detector, tests of the dashboard, and a kill during an outage.",
+      "limits": "Slack and DingTalk were only tried as fakes; the Docker image was never built."
+    },
+    {
+      "name": "vue3-admin-kit",
+      "area": "Vue",
+      "kind": "templates",
+      "what": "Admin panel to start from: Vue 3, PrimeVue 4, sign-in, user management, English and Thai.",
+      "state": "works",
+      "checked": "Unit tests and checks of the built site in Chrome, with the demo API that is included.",
+      "limits": "Never connected to a real Laravel backend; Safari and Firefox were not tried."
+    },
+    {
+      "name": "vue3-chart-widgets",
+      "area": "Vue",
+      "kind": "library",
+      "what": "SVG charts and key figures for Vue 3 that can also be read as a table and with the keyboard.",
+      "state": "works",
+      "checked": "Unit tests, and checks of layout, contrast and tooltips in Chrome.",
+      "limits": "Not on npm; Safari, Firefox and a real screen reader were not tried."
+    },
+    {
+      "name": "vue3-data-table",
+      "area": "Vue",
+      "kind": "library",
+      "what": "Data table for Vue 3 with sorting, filters, server pages, virtual rows, CSV and Excel export.",
+      "state": "works",
+      "checked": "Unit tests, and checks of scrolling, focus and downloads in Chrome.",
+      "limits": "Not on npm; Safari, Firefox and a real screen reader were not tried."
+    },
+    {
+      "name": "vue3-form-engine",
+      "area": "Vue",
+      "kind": "library",
+      "what": "Vue 3 forms described in JSON, with the same validation in the browser and on a Node server.",
+      "state": "works",
+      "checked": "Unit tests, and checks of keyboard use and layout in Chrome.",
+      "limits": "Not on npm; Safari, Firefox and a real screen reader were not tried."
+    },
+    {
+      "name": "web-analytics-sdk",
+      "area": "Web",
+      "kind": "library",
+      "what": "Counts page views, clicks and scroll depth without cookies, fingerprints or user ids.",
+      "state": "works",
+      "checked": "Unit tests with a real HTTP collector, and checks of the example in Chrome.",
+      "limits": "Not on npm; it counts visits, not people; Safari itself and phones were not tried."
+    }
+  ]
+}

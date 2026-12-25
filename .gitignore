@@ -1,10 +1,4 @@
-# Go binaries
-/bin/
-*.exe
+/oak
+/oak.exe
 *.test
 *.out
-# Env
-.env
-config/local.yaml
-# Vendor
-/vendor/
