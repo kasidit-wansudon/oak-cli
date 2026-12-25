@@ -152,34 +152,34 @@
       "what": "Flutter app to start from: sign-in, profile, BLoC, and tests that forbid imports across the layers.",
       "state": "works",
       "checked": "Flutter tests with the mock API that is included, and a sign-in on an iOS simulator.",
-      "limits": "The Android project was never built; not run on a phone; it has no licence file yet."
+      "limits": "The Android app was built but never run, and nothing was tried on a phone; it has no licence file yet."
     },
     {
       "name": "flutter-firebase-kit",
       "area": "Flutter",
       "kind": "templates",
-      "what": "Planned: a Flutter starter with Firebase sign-in, database, storage and push messages.",
-      "state": "in work",
-      "checked": "Nothing yet: the repository holds only the plan from April.",
-      "limits": "There is no app code yet."
+      "what": "Flutter app on Firebase to start from: sign-in, a live feed, picture upload and tested security rules.",
+      "state": "works",
+      "checked": "Flutter tests with fakes, tests of the rules on the Firebase emulators, and use in a browser.",
+      "limits": "Never used with a real Firebase project; web only, no push messages; it has no licence file yet."
     },
     {
       "name": "flutter-map-tracker",
       "area": "Flutter",
       "kind": "app",
-      "what": "Planned: a Flutter app that shows a position on a map and records routes.",
-      "state": "in work",
-      "checked": "Nothing yet: the repository holds only the plan from April.",
-      "limits": "There is no app code yet."
+      "what": "Records walks on OpenStreetMap, says when you arrive at a place, and lets others follow you live.",
+      "state": "works",
+      "checked": "Flutter tests with a fake GPS and the real relay, and two browsers that followed each other.",
+      "limits": "Never run on a phone; tracks only while the app is open; it has no licence file yet."
     },
     {
       "name": "flutter-pos-app",
       "area": "Flutter",
       "kind": "app",
-      "what": "Planned: a point of sale app in Flutter with stock and receipts.",
-      "state": "in work",
-      "checked": "Nothing yet: the repository holds only the plan from April.",
-      "limits": "There is no app code yet."
+      "what": "Point of sale app for a small shop: stock, cash and PromptPay QR, receipts, and sales without internet.",
+      "state": "works",
+      "checked": "Flutter tests with real SQLite and a fake printer and server, and sales in a browser.",
+      "limits": "Never used on a phone, with a real printer or scanner; no refunds, no VAT; it has no licence file yet."
     },
     {
       "name": "flutter-state-kit",
@@ -250,8 +250,8 @@
       "kind": "library",
       "what": "Background job queue on MySQL or Redis with retries, delays, priorities and dead letters.",
       "state": "works",
-      "checked": "Go tests with the race detector against MySQL 9.6 and Redis 8.2, including killed workers.",
-      "limits": "Redis Cluster and MySQL 8.0 were not tried."
+      "checked": "Go tests with the race detector and killed workers on MySQL 8.4 and 9.6, Redis 8.2 and a Redis Cluster.",
+      "limits": "MySQL 8.0 and a Redis Cluster in the cloud were not tried; no cron schedule and no web interface."
     },
     {
       "name": "go-jwt-service",
@@ -358,8 +358,8 @@
       "kind": "library",
       "what": "Audit log for Eloquent models: who changed what, the difference, and a way back to an earlier state.",
       "state": "works",
-      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14 with Laravel 11, 12 and 13.",
-      "limits": "Sees only changes made through a model; PHP 8.2 and 8.3 were not tried."
+      "checked": "PHP tests on SQLite, MySQL 8.4 and 9.6, and PostgreSQL 14, with PHP 8.2 to 8.5 and Laravel 11, 12 and 13.",
+      "limits": "Sees only changes made through a model; whoever has the database password can still alter the log."
     },
     {
       "name": "laravel-ecom-api",
@@ -374,10 +374,10 @@
       "name": "laravel-hr-module",
       "area": "Laravel",
       "kind": "library",
-      "what": "Time clock, leave requests and a monthly payroll for Laravel, with PDF payslips.",
+      "what": "Time clock, leave requests and a monthly payroll for Laravel, with PDF payslips that also print Thai.",
       "state": "works",
-      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14 with Laravel 11, 12 and 13.",
-      "limits": "Follows the payroll law of no country; PHP 8.2 and 8.3 were not tried."
+      "checked": "PHP tests on SQLite, MySQL 8.4 and 9.6, and PostgreSQL 14, with PHP 8.2 to 8.5 and Laravel 11, 12 and 13.",
+      "limits": "Follows the payroll law of no country; long Thai text on a payslip can break inside a word."
     },
     {
       "name": "laravel-multi-tenant",
@@ -385,7 +385,7 @@
       "kind": "library",
       "what": "A separate database for each customer of a Laravel application, with cache and queued jobs kept apart.",
       "state": "works",
-      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14, also with Redis as the cache.",
+      "checked": "PHP tests on SQLite, MySQL, PostgreSQL 14 and Redis, with PHP 8.2 to 8.5 and Laravel 11, 12 and 13.",
       "limits": "Files, logs and broadcasting are not separated; Octane was not tried."
     },
     {
@@ -394,7 +394,7 @@
       "kind": "library",
       "what": "DingTalk, LINE, Telegram, signed webhooks and an inbox as channels for Laravel notifications.",
       "state": "works",
-      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14 with Laravel 12 and 13.",
+      "checked": "PHP tests on SQLite, MySQL 8.4 and 9.6, and PostgreSQL 14, with PHP 8.2 to 8.5 and Laravel 12 and 13.",
       "limits": "Never sent anything to the real DingTalk, LINE or Telegram."
     },
     {
@@ -403,7 +403,7 @@
       "kind": "library",
       "what": "Roles and permissions for Laravel that answer through the Gate and work together with policies.",
       "state": "works",
-      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14, also with Redis as the cache.",
+      "checked": "PHP tests on SQLite, MySQL, PostgreSQL 14 and Redis, with PHP 8.2 to 8.5 and Laravel 11, 12 and 13.",
       "limits": "No teams, wildcards or inherited roles; Octane was not tried."
     },
     {
@@ -413,7 +413,7 @@
       "what": "Reports over Eloquent models with filters, groups and subtotals, exported as CSV, Excel or PDF.",
       "state": "works",
       "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14 with Laravel 11, 12 and 13.",
-      "limits": "PDF files in Thai need a font of your own; MariaDB was not tried."
+      "limits": "PDF files in Thai need a font of your own; MariaDB, PHP 8.2 and PHP 8.3 were not tried."
     },
     {
       "name": "laravel-wms-core",
@@ -421,8 +421,8 @@
       "kind": "library",
       "what": "Warehouse stock for Laravel: a ledger, reservations, purchase orders and sales orders.",
       "state": "works",
-      "checked": "PHP tests on SQLite, MySQL 9.6 and PostgreSQL 14, with processes that sell the same stock at once.",
-      "limits": "No lots, serial numbers or bins; PHP 8.2 and 8.3 were not tried."
+      "checked": "PHP tests on PHP 8.2 to 8.5, Laravel 11 to 13, SQLite, MySQL and PostgreSQL, with processes that compete for stock.",
+      "limits": "No lots, serial numbers, bins or expiry dates; one order leaves one warehouse in one shipment."
     },
     {
       "name": "llm-gateway",
@@ -448,8 +448,8 @@
       "kind": "command",
       "what": "Compares the structure of two MySQL databases and writes the SQL that makes the second like the first.",
       "state": "works",
-      "checked": "Go tests that migrate between chosen and random schemas on MySQL 9.6.",
-      "limits": "No views, triggers or procedures; MySQL 5.7 and 8 were not run."
+      "checked": "Go tests that migrate between chosen and random schemas on MySQL 8.4 and 9.6, also from one to the other.",
+      "limits": "No views, triggers or procedures; MySQL 5.7 and 8.0 were not run; MariaDB is not supported."
     },
     {
       "name": "nginx-config-gen",
@@ -583,8 +583,8 @@
       "kind": "templates",
       "what": "Admin panel to start from: Vue 3, PrimeVue 4, sign-in, user management, English and Thai.",
       "state": "works",
-      "checked": "Unit tests and checks of the built site in Chrome, with the demo API that is included.",
-      "limits": "Never connected to a real Laravel backend; Safari and Firefox were not tried."
+      "checked": "Unit tests, and checks of the built site in Chromium, Firefox and WebKit with the demo API that is included.",
+      "limits": "Never connected to a real Laravel backend; Safari itself and phones were not tried."
     },
     {
       "name": "vue3-chart-widgets",
@@ -592,8 +592,8 @@
       "kind": "library",
       "what": "SVG charts and key figures for Vue 3 that can also be read as a table and with the keyboard.",
       "state": "works",
-      "checked": "Unit tests, and checks of layout, contrast and tooltips in Chrome.",
-      "limits": "Not on npm; Safari, Firefox and a real screen reader were not tried."
+      "checked": "Unit tests, and checks of layout, contrast and tooltips in Chromium, Firefox and WebKit.",
+      "limits": "Not on npm; Safari itself, phones and a real screen reader were not tried."
     },
     {
       "name": "vue3-data-table",
@@ -601,8 +601,8 @@
       "kind": "library",
       "what": "Data table for Vue 3 with sorting, filters, server pages, virtual rows, CSV and Excel export.",
       "state": "works",
-      "checked": "Unit tests, and checks of scrolling, focus and downloads in Chrome.",
-      "limits": "Not on npm; Safari, Firefox and a real screen reader were not tried."
+      "checked": "Unit tests, and checks of scrolling, focus and downloads in Chromium, Firefox and WebKit.",
+      "limits": "Not on npm; Safari itself, phones and a real screen reader were not tried."
     },
     {
       "name": "vue3-form-engine",
@@ -610,8 +610,8 @@
       "kind": "library",
       "what": "Vue 3 forms described in JSON, with the same validation in the browser and on a Node server.",
       "state": "works",
-      "checked": "Unit tests, and checks of keyboard use and layout in Chrome.",
-      "limits": "Not on npm; Safari, Firefox and a real screen reader were not tried."
+      "checked": "Unit tests, and checks of keyboard use and layout in Chromium, Firefox and WebKit.",
+      "limits": "Not on npm; Safari itself, phones and a real screen reader were not tried."
     },
     {
       "name": "web-analytics-sdk",
