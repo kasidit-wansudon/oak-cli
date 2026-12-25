@@ -284,10 +284,10 @@
       "name": "ios-camera-scanner",
       "area": "iOS",
       "kind": "library",
-      "what": "Planned: a document and code scanner with text recognition on Apple's Vision.",
-      "state": "in work",
-      "checked": "Nothing yet: the repository holds only the plan from April.",
-      "limits": "The code is not on GitHub yet."
+      "what": "Finds, straightens and reads paper, receipts and codes on the device, and writes PDF files to search in.",
+      "state": "works",
+      "checked": "Swift tests on macOS that let Apple's Vision read drawn pages; for iOS it was compiled.",
+      "limits": "Never run on a phone, never tried with a real camera or real photographs."
     },
     {
       "name": "ios-core-data-kit",
@@ -320,10 +320,10 @@
       "name": "ios-swiftui-components",
       "area": "iOS",
       "kind": "library",
-      "what": "Planned: SwiftUI components with design tokens, forms and toasts.",
-      "state": "in work",
-      "checked": "Nothing yet: the repository holds only the plan from April.",
-      "limits": "The code is not on GitHub yet."
+      "what": "SwiftUI buttons, fields, toasts and more, with colours from design tokens checked for contrast.",
+      "state": "works",
+      "checked": "Swift tests on macOS, partly through the accessibility tree; for iOS it was compiled.",
+      "limits": "Never run on a phone or simulator; VoiceOver itself was not tried."
     },
     {
       "name": "k8s-helm-charts",
