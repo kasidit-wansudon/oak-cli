@@ -95,7 +95,7 @@
       "name": "backup-scheduler",
       "area": "Operations",
       "kind": "command",
-      "what": "Backs up MySQL databases and folders to S3 on a schedule and proves that a backup can be restored.",
+      "what": "Backs up MySQL databases and folders to S3 on a schedule and tests that a backup can be restored.",
       "state": "works",
       "checked": "Go tests with the race detector against MySQL 8.4 and an imitation of S3.",
       "limits": "Never run against AWS itself; for Linux it was only compiled."
@@ -194,7 +194,7 @@
       "name": "go-cache-layer",
       "area": "Go",
       "kind": "library",
-      "what": "Read-through cache in two tiers, memory and Redis, that does not serve invalidated values.",
+      "what": "Read-through cache in two tiers, memory and Redis, built so that invalidated values do not come back.",
       "state": "works",
       "checked": "Go tests with the race detector, also against a real Redis 8.2.",
       "limits": "No Redis Cluster; a failover to a replica was never tried."
