@@ -243,14 +243,18 @@ func (p program) find(ctx context.Context, opt options, name string) (catalog.En
 	if found {
 		return e, true
 	}
+	words := strings.FieldsFunc(name, func(r rune) bool { return r == '-' || r == ' ' })
 	var similar []string
-	for _, e := range list.Search("", "", strings.FieldsFunc(name, func(r rune) bool { return r == '-' || r == ' ' })) {
+	for _, e := range list.Search("", "", words) {
 		similar = append(similar, e.Name)
 	}
-	if len(similar) > 0 && len(similar) <= 5 {
-		p.no("there is no %q in the list, did you mean: %s", name, strings.Join(similar, ", "))
-	} else {
+	switch {
+	case len(similar) == 0, len(words) == 0:
 		p.no("there is no %q in the list, see: oak list", name)
+	case len(similar) <= 5:
+		p.no("there is no %q in the list, did you mean: %s", name, strings.Join(similar, ", "))
+	default:
+		p.no("there is no %q in the list, but %d entries mention it, see: oak search %s", name, len(similar), strings.Join(words, " "))
 	}
 	return e, false
 }

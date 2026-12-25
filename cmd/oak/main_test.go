@@ -50,9 +50,10 @@ func start(t *testing.T) *setup {
 		case strings.HasSuffix(r.URL.Path, "/tar.gz/HEAD"):
 			zipped := gzip.NewWriter(w)
 			archive := tar.NewWriter(zipped)
-			files := []string{"README.md"}
-			if name != "go-new" {
-				files = append(files, "LICENSE")
+			files := []string{"README.md", "LICENSE"}
+			if name == "go-new" {
+				files = []string{"README.md", "vendor/LICENSE"} // that of somebody else
+				archive.WriteHeader(&tar.Header{Typeflag: tar.TypeSymlink, Name: name + "-HEAD/shortcut", Linkname: "README.md"})
 			}
 			for _, file := range files {
 				archive.WriteHeader(&tar.Header{Name: name + "-HEAD/" + file, Mode: 0o644})
@@ -130,7 +131,19 @@ Page     https://github.com/kasidit-wansudon/backup-tool
 	if _, errs := s.oak(t, no, "show", "cache"); !strings.Contains(errs, "did you mean: go-cache") {
 		t.Error(errs)
 	}
+	if _, errs := s.oak(t, no, "show", "go"); !strings.Contains(errs, "did you mean: go-cache, go-new") {
+		t.Error(errs)
+	}
 	if _, errs := s.oak(t, no, "show", "blockchain"); !strings.Contains(errs, "see: oak list") {
+		t.Error(errs)
+	}
+	s.down = true // so the built-in list is used, which has many of these
+	for _, name := range []string{"laravel-blockchain", "", "-"} {
+		if _, errs := s.oak(t, no, "show", name); !strings.Contains(errs, "in the list, see: oak list") {
+			t.Error(errs)
+		}
+	}
+	if _, errs := s.oak(t, no, "show", "laravel-library"); !strings.Contains(errs, "entries mention it, see: oak search laravel library") {
 		t.Error(errs)
 	}
 }
@@ -164,7 +177,7 @@ func TestNew(t *testing.T) {
 		t.Error(err)
 	}
 	out, errs = s.oak(t, ok, "new", "go-new")
-	if strings.Contains(out, "LICENSE") || !strings.Contains(errs, "has no file LICENSE") || !strings.Contains(errs, "still in work") {
+	if strings.Contains(out, "LICENSE") || !strings.Contains(errs, "has no file LICENSE") || !strings.Contains(errs, "still in work") || !strings.Contains(errs, "left out: shortcut") {
 		t.Errorf("%s%s", out, errs)
 	}
 	asked := s.asked.Load()
