@@ -50,10 +50,10 @@
       "name": "android-mvvm-kit",
       "area": "Android",
       "kind": "templates",
-      "what": "Planned: an Android app to start from with sign-in and an offline profile.",
-      "state": "in work",
-      "checked": "Nothing yet: the repository holds only the plan from April.",
-      "limits": "The code is not on GitHub yet."
+      "what": "Android app to start from: sign-in, a profile that is there offline, encrypted tokens, and a server for it.",
+      "state": "works",
+      "checked": "Gradle tests with Robolectric that run the app against the server that is included.",
+      "limits": "Never started on an emulator or phone, so the real Android Keystore was not tried."
     },
     {
       "name": "android-payment-sdk",
@@ -68,10 +68,10 @@
       "name": "android-room-db",
       "area": "Android",
       "kind": "templates",
-      "what": "Planned: a product catalogue on Room with search, migrations and backups.",
-      "state": "in work",
-      "checked": "Nothing yet: the repository holds only the plan from April.",
-      "limits": "The code is not on GitHub yet."
+      "what": "Product catalogue on Room 3: full-text search that knows Thai, migrations, backup and restore.",
+      "state": "works",
+      "checked": "Gradle tests with real SQLite on a computer; an earlier state also ran on an Android emulator.",
+      "limits": "Never run on a real phone; for one process and the products of one shop."
     },
     {
       "name": "anomaly-detector",
